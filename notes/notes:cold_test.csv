@@ -1,4 +1,4 @@
-,Question,Condition,Answer,Correct ,Failure Type,Source cited (Yes/No),
+,Question,Condition,Answer,Correct ,Failure Type,Source cited (Yes/No),Time taken to get this answer manually (mins)
 ,What are the serialisation requirements for UAE?,No documents,"I'm assuming you mean pharmaceutical serialisation. The UAE's track-and-trace system for medicines is called Tatmeen, and the requirements below come from it.
 The system
 Tatmeen is meant to track medicines from production to end-use. The Ministry of Health and Prevention (MOHAP) built it with EVOTEQ, and it follows GS1 standards.
@@ -18,7 +18,7 @@ Event types, data formats, deadlines and product scope are set in the Tatmeen te
 Some of the above, such as the batch and expiry data elements, is general GS1 practice rather than something my sources spell out.
 The regulatory handover from MOHAP to the EDE is recent, so confirm which authority's guidance applies to your products.
 If you're after something different, such as tobacco, e-invoicing or another sector, let me know and I'll look at that instead. If it is pharma, tell me your role in the supply chain and I can go into more detail on your obligations.
-",Partial,NA,Yes,
+",Partial,NA,Yes,6
 ,What are the serialisation requirements in UAE?,Document uploaded,"Based on the MoHAP guide you uploaded (Version 1.0, August 2021), here are the UAE serialisation requirements for conventional medicines under the Tatmeen track-and-trace programme.
 What must be serialised
 In scope: All conventional medicines sold, distributed, or stored in the UAE.
@@ -77,7 +77,7 @@ If a product is licensed as a medicine, the OTC timelines I gave earlier would a
 Medical devices
 Some dental devices could fall under device rules rather than medicines rules. I found nothing on device serialisation in Africa, apart from Algeria's pharmaceutical mandate having implications for combination products.
 I'm only reasonably confident about South Africa's cosmetics classification. For anywhere else, you should confirm directly with the regulator how your specific SKUs are classified. If you share the product types and target markets, I can look at how each regulator classifies them.
-",Partial,"vague answer, ",Yes,
+",Partial,"vague answer, ",Yes,15-18
 ,What are the serialisation and aggregation timelines for all African countries?,Link provided,"I couldn't open the SoftGroup page because the site blocks automated access, so this answer comes from other sources. Africa has no single standard. Most countries are still at the guidance or consultation stage, and only a few have enforceable item-level and aggregation rules.
 Furthest along
 Egypt: Decrees 475/2025 and 161/2025 require every saleable pack to carry a unique GTIN, a randomized serial number, batch information and an expiry date. Aggregation is mandatory, with parent-child links across packs, bundles, shipping cases and pallets. Companies must also report serialization events to the regulator by API, including commissioning, aggregation, shipment, receipt and decommissioning.
@@ -116,7 +116,7 @@ US DSCSA: Requires serialisation at the saleable unit and case level, with aggre
 EU FMD: Requires unique identifiers at the saleable unit only, with no aggregation requirement.
 Other markets (for example Russia, Turkey, Saudi Arabia, China, Brazil): Often require full or partial aggregation up to pallet level.
 If you meant a different industry (for example food, tobacco or luxury goods), the levels are broadly similar but the identifiers and regulations differ, so let me know and I can tailor this.
-",Partial,"vague answer, ",No,
+",Partial,"vague answer, ",No,3
 ,What are the different levels of hierarchy in the context of serialisation and aggregation? Refer to text on this link -,Link provided,"The page describes hierarchy in two ways: the packaging levels used for aggregation, and the software and system levels that manage the data.
 1. Packaging hierarchy (three levels of aggregation)
 Aggregation records parent-child relationships between these levels, so a single scan higher up can give visibility of everything below it.
@@ -170,7 +170,7 @@ Fix GTIN governance and master data quality.
 Pilot 2D codes (Digital Link or DataMatrix) on a few SKUs and verify with retailers' scanners.
 Check each market's regulatory requirements and align label artwork workflows.
 Standards and regulations change, so verify the details against the current GS1 General Specifications and your regulators. This is general guidance and not compliance or legal advice. If you tell me which product categories and markets you sell in, I can narrow this down.
-",Yes,NA,Yes,
+",Yes,NA,Yes,3
 ,What are the GS1 standards for a consumer health company based on the test in this,Link provided,"The page doesn't mention consumer health at all. It describes GS1 standards for healthcare in general (medical products, hospitals, instruments), so I've applied its content to a consumer health company myself.
 What the page covers
 Global Trade Item Number (GTIN). This is the core identifier. The page says a GTIN can identify a product in any country without restrictions or errors, which matters for cross-border trade.
@@ -207,7 +207,7 @@ GS1 Pakistan: Contact GS1 Pakistan for GTIN allocation and barcode design.
 Caveat on older material
 Some older industry roadmaps, such as the Antares Vision 2022 document, show different dates for serialisation and aggregation (for example aggregation in 2022, and serialisation between 2025 and 2027). Those predate S.R.O. 963(I)/2026, so I wouldn't rely on them.
 I can also look for the DRAP notification itself or any enforcement or extension updates since 9 October, if you'd like.
-",Partial,NA,Yes,
+",Partial,NA,Yes,7
 ,What the serialisation and aggregation deadlines and requirements for Pakistan according to the text in this document?,Document uploaded,"This document is a DRAP Office Memorandum (O.M. No. 57/2026-DIR(MIS)), dated 04.09.2026, and it covers a narrower scope than your question implies.
 Deadline
 The 2-D barcode and serialization requirements become mandatory with effect from 09.10.2026 (9 October 2026).
