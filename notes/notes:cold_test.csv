@@ -1,0 +1,238 @@
+,Question,Condition,Answer,Correct ,Failure Type,Source cited (Yes/No),
+,What are the serialisation requirements for UAE?,No documents,"I'm assuming you mean pharmaceutical serialisation. The UAE's track-and-trace system for medicines is called Tatmeen, and the requirements below come from it.
+The system
+Tatmeen is meant to track medicines from production to end-use. The Ministry of Health and Prevention (MOHAP) built it with EVOTEQ, and it follows GS1 standards.
+It went live in December 2022, and commissioning on Tatmeen is a core requirement for importing and distributing covered medicinal products.
+Enforcement has tightened as the Emirates Drug Establishment (EDE) has taken a bigger role. Its inspections now include checking scan compliance and aggregation hierarchy against the platform. The EDE is the newer regulator that has taken over from MOHAP for drug establishments.
+Product-level requirements
+Human medicines imported or sold in the UAE must carry GS1-compliant DataMatrix barcodes and be reported across the full supply chain.
+Implementation has been phased, and the rules apply mainly to human prescription medicines. The exact scope, including exemptions and product categories, is worth checking against the current guideline.
+The identifiers involved are SSCC, GTIN, serial number and GLN. In practice the pack carries a GTIN and a unique serial number, plus batch and expiry data in the GS1 format. Logistics units carry an SSCC, and each site needs a GLN.
+Aggregation (the parent-child relationship between packs, cases and pallets) is verified in inspections, as noted above.
+Obligations by stakeholder
+Manufacturers and brand owners: Print and encode the serialised barcode, and register products and locations on Tatmeen. You then upload serialisation and shipment data to the platform.
+Importers, distributors and warehouses: Onboard to Tatmeen with a GLN-identified site and report receipt and dispatch events. Keep aggregation data consistent with what you scan.
+Pharmacies and healthcare facilities: Scan and report receipt and dispensing. Missing, duplicated or unreadable serialisation data should be treated as a red flag, with the suspect stock quarantined.
+Caveats
+Event types, data formats, deadlines and product scope are set in the Tatmeen technical guideline and onboarding material. Check these directly at tatmeen.ae.
+Some of the above, such as the batch and expiry data elements, is general GS1 practice rather than something my sources spell out.
+The regulatory handover from MOHAP to the EDE is recent, so confirm which authority's guidance applies to your products.
+If you're after something different, such as tobacco, e-invoicing or another sector, let me know and I'll look at that instead. If it is pharma, tell me your role in the supply chain and I can go into more detail on your obligations.
+",Partial,NA,Yes,
+,What are the serialisation requirements in UAE?,Document uploaded,"Based on the MoHAP guide you uploaded (Version 1.0, August 2021), here are the UAE serialisation requirements for conventional medicines under the Tatmeen track-and-trace programme.
+What must be serialised
+In scope: All conventional medicines sold, distributed, or stored in the UAE.
+Exempt: Free samples, products imported for personal use only, medical devices and supplies, and GSL (general sale list) products.
+Secondary packaging (mandatory)
+Every secondary pack, which is the lowest serialised saleable unit, must carry a GS1 DataMatrix encoding four data elements:
+AI
+Data element
+Format
+(01)
+GTIN
+14 digits, fixed length
+(21)
+Serial number
+Up to 20 alphanumeric characters, variable length; randomised (1/10,000)
+(17)
+Expiry date
+6 digits (YYMMDD), fixed length
+(10)
+Batch/lot number
+Up to 20 alphanumeric characters, variable length
+The guide gives a preferred encoding order of 01, 21, 17, 10, but it lists six permitted orderings in total.
+Serial numbers must never be reused for the same product.
+MoHAP recommends a DataMatrix only. If a linear barcode is also present, it must carry the same GTIN.
+Printed information on the pack
+The guide gives five labelling options. The key rule is that any data element not in the DataMatrix (batch or expiry) must be printed in human-readable form on the outer pack. Expiry must always be shown with month and year, for example ""Exp: June 2021"".
+Logistic units and aggregation
+Aggregation: Manufacturers must aggregate on all applicable packaging levels. Distributors, wholesalers, and health facilities that unpack and re-pack must aggregate using their own SSCCs.
+Logistic units: Cases and pallets, whether homogeneous, heterogeneous, or partial, must be identified with an SSCC (AI 00) in a GS1-128 barcode (mandatory).
+Shipper cases: If a case is also a trade item, it may carry a GTIN, serial number, expiry, and batch in a GS1 DataMatrix. This is the preferred option for the UAE and is mandatory for shipper cases.
+Bundles: Bundle-level DataMatrix coding is optional.
+Quality and scanning
+Print quality must meet GS1 General Specifications section 5.12.3.
+Manufacturers need a documented print-quality control procedure and must provide it to MoHAP on request.
+Barcodes must withstand moisture and abrasion, sit on a flat surface, and not be obscured.
+Scanners must be 2D/camera-based, because 1D linear scanners cannot read DataMatrix codes.
+Master data and GLNs
+The marketing authorisation holder, brand owner, or manufacturer must register product master data on GS1 UAE's BrandSync platform.
+All supply chain actors in the UAE must obtain a GLN from GS1 UAE.
+Implementation timeline
+The guide ties deadlines to the date the serialisation decree was issued:
+6 months: Master data management and barcoding on secondary packaging
+18 months: Aggregation, serial number reporting, and GLNs for all stakeholders
+Caveats
+The guide gives deadlines only relative to the decree date and doesn't state the actual calendar dates, so check Tatmeen (www.tatmeen.ae) for current dates.
+This is a 2021 document. Requirements may have been updated, so confirm against the latest Tatmeen and MoHAP guidance before relying on it for compliance decisions.
+I can also go into more detail on any section, such as the encoding options, the SSCC structure, or the master data requirements.
+",Partial,NA,Yes,
+,What are the serialisation and aggregation timelines for all African countries?,No documents,"I found no African serialisation or aggregation mandate that covers ordinary oral care products such as toothpaste, mouthwash or toothbrushes. The mandates I found are built around medicines and health products. Whether an oral health product is caught depends on how the national regulator classifies it.
+Likely out of scope: cosmetic-classified products
+South Africa: Cosmetics are regulated by the Department of Health under the Foodstuffs, Cosmetics and Disinfectants Act (Act 54 of 1972). The cosmetics definition covers products applied to teeth and the mucous membranes of the oral cavity, so standard toothpaste and mouthwash sit there rather than under SAHPRA's medicines regime. The SAHPRA traceability roadmap doesn't list cosmetics among its exclusions, but its scope is ""health products"". I couldn't confirm in the guideline text whether cosmetics are covered, so check the scope section (1.2) of SAHPRA's guideline.
+Nigeria: NAFDAC regulates cosmetics too, but the traceability programme I found is framed as pharmaceutical traceability, and I found no cosmetics serialisation dates.
+Other markets: The sources I found cover pharmaceutical traceability only, and none mentioned cosmetics or oral care.
+Possibly in scope: therapeutic or medicinal oral products
+If a product is licensed as a medicine, the OTC timelines I gave earlier would apply. Examples are chlorhexidine or other antiseptic mouthwashes, prescription-strength fluoride, and products making therapeutic claims. Classification varies by country, so the same product can be a cosmetic in one market and an OTC medicine in another.
+Medical devices
+Some dental devices could fall under device rules rather than medicines rules. I found nothing on device serialisation in Africa, apart from Algeria's pharmaceutical mandate having implications for combination products.
+I'm only reasonably confident about South Africa's cosmetics classification. For anywhere else, you should confirm directly with the regulator how your specific SKUs are classified. If you share the product types and target markets, I can look at how each regulator classifies them.
+",Partial,"vague answer, ",Yes,
+,What are the serialisation and aggregation timelines for all African countries?,Link provided,"I couldn't open the SoftGroup page because the site blocks automated access, so this answer comes from other sources. Africa has no single standard. Most countries are still at the guidance or consultation stage, and only a few have enforceable item-level and aggregation rules.
+Furthest along
+Egypt: Decrees 475/2025 and 161/2025 require every saleable pack to carry a unique GTIN, a randomized serial number, batch information and an expiry date. Aggregation is mandatory, with parent-child links across packs, bundles, shipping cases and pallets. Companies must also report serialization events to the regulator by API, including commissioning, aggregation, shipment, receipt and decommissioning.
+Announced or emerging
+Central Africa (Cameroon, Gabon, Republic of Congo, Chad, Central African Republic): A harmonised framework with a unified portal is reportedly planned. The timeline given is mandatory serialization in 2025, aggregation (including OTC drugs) in 2026, and cross-border integration in 2027. Products would carry a GS1-compliant Data Matrix with GTIN, batch number, expiry and serial number. This comes from a solutions vendor, so verify it with the regulators.
+Algeria: The national agency (ANPP) is reportedly moving toward serialized 2D coding and aggregation expectations, with 2027 mentioned as the horizon. This is also vendor commentary rather than a regulatory source.
+Serialization only, no aggregation mandate
+Ethiopia: The EFDA expects GS1-compliant DataMatrix barcodes on medicines, mainly prescription and priority products. Aggregation at case or pallet level is not currently mandated, and there is no centralised national reporting platform.
+Consultation, pilot or awareness stage
+Zambia: ZAMRA consulted publicly in 2021 on master data, barcoding and serialization requirements.
+Nigeria and the wider continent: NAFDAC chaired a regional meeting with representatives from 15 African countries. The goal is a regulator-focused body to coordinate traceability initiatives.
+GS1 Africa activity: Awareness work on GS1 standards covered Kenya, Botswana, Namibia, Senegal, Benin, Burkina Faso, Togo, Ghana, Rwanda and Ethiopia, largely driven alongside USAID.
+SADC: Draft guidelines are early stage and under review by the 16 member countries. They may shape future serialization and traceability requirements.
+I couldn't confirm South Africa's current position from these results, so check SAHPRA directly. The vendor sources date from different years, and 2025–2027 deadlines in particular tend to shift. Before committing to a rollout, confirm each country's status with its medicines regulator or GS1 Africa.
+If you tell me which markets you're targeting, I can dig into those specifically.
+",Partial,"vague answer, ",Yes,
+,What are the different levels of hierarchy in the context of serialisation and aggregation?,No documents,"In pharmaceutical and supply chain track-and-trace (the most common context for these terms), serialisation means assigning a unique identifier to each saleable unit, and aggregation means recording the parent-child relationships between those units as they are packed into larger containers. The hierarchy runs from the smallest unit up to the largest.
+Typical packaging hierarchy
+Item / unit (level 0 or 1): The smallest traceable unit, such as a blister, vial, ampoule, bottle or syringe. It is only serialised separately in some cases (for example, certain hospital or biologics products).
+Saleable unit / each / pack (level 1): The pack that reaches the patient or pharmacy shelf, such as a carton or bottle with a label. This is the primary focus of serialisation. It carries a unique serial number, usually in a 2D Data Matrix with the GTIN (or NDC), serial number, lot/batch and expiry date.
+Bundle (optional): Several saleable units grouped together, for example shrink-wrapped packs or multipacks. It is not used by all manufacturers or markets.
+Case / carton / shipper (level 2): A shipping carton holding multiple saleable units or bundles. It is identified by a serial shipping container code (SSCC) or a case-level GTIN plus serial number, often in a GS1-128 barcode or Data Matrix.
+Inner pack / sub-case (optional): An intermediate grouping inside a larger case, used in some configurations.
+Pallet / SSCC pallet (level 3): Multiple cases stacked on a pallet, identified by a unique SSCC. It is the unit usually moved between manufacturer, wholesaler and distributor.
+Container / shipment / truckload (optional top level): In some workflows, several pallets are grouped into a shipping container or consignment, again with its own identifier.
+How serialisation and aggregation fit together
+Serialisation applies at the individual level (item or saleable unit, sometimes the case), giving each its own unique ID.
+Aggregation links these IDs in a parent-child structure, such as:  Pallet SSCC → Case SSCCs → Saleable unit serial numbers.
+Scanning a single parent code (for example the pallet) lets a system infer all the child items inside without opening the packaging.
+Types of aggregation
+Inference: Child data is derived from the parent's recorded contents rather than scanned again at each stage.
+Bundle, case and pallet aggregation: Each is a separate level of parent-child association, often done at different points on the packaging line.
+Disaggregation / re-aggregation: Removing a child from a parent (for example, returns or rework) and creating a new association when packs are repacked.
+Regulatory context
+US DSCSA: Requires serialisation at the saleable unit and case level, with aggregation recommended but not mandated, while product tracing relies on transaction data.
+EU FMD: Requires unique identifiers at the saleable unit only, with no aggregation requirement.
+Other markets (for example Russia, Turkey, Saudi Arabia, China, Brazil): Often require full or partial aggregation up to pallet level.
+If you meant a different industry (for example food, tobacco or luxury goods), the levels are broadly similar but the identifiers and regulations differ, so let me know and I can tailor this.
+",Partial,"vague answer, ",No,
+,What are the different levels of hierarchy in the context of serialisation and aggregation? Refer to text on this link -,Link provided,"The page describes hierarchy in two ways: the packaging levels used for aggregation, and the software and system levels that manage the data.
+1. Packaging hierarchy (three levels of aggregation)
+Aggregation records parent-child relationships between these levels, so a single scan higher up can give visibility of everything below it.
+Level 1, Item (SGTIN): This is the base level of serialization. Each pack carries a unique identifier, often based on an SGTIN and encoded in a GS1 DataMatrix barcode. It can be checked against the relevant market system or trading partner data before the product is released or transferred.
+Level 2, Case (SGTIN / SSCC): The serialized items inside a case are linked to the case identifier. Wholesalers and warehouses can verify movement by scanning the shipper case rather than every unit.
+Level 3, Pallet (SSCC): This is the outermost level. The pallet's SSCC is linked to the cases it contains. Scanning the pallet label at a distribution centre can give visibility of the associated cases and items, depending on the hierarchy and data exchange model used.
+2. Software and system architecture levels (L1 to L5)
+The page also describes a multi-level structure for serialization software and systems:
+L1/L2, Line level: Software and hardware on a packaging line, covering printing, camera verification, rejection and aggregation devices.
+L3, Plant or site level: Aggregates data from all lines at a site and manages batches, commissioning, rework and site reporting.
+L4/L5, Enterprise and regulatory level: Manages global serial number pools, ERP/MES integration, EPCIS event exchange and multi-market compliance reporting.
+Serialization versus aggregation
+Serialization works at the item level and gives each pack a unique identity. Aggregation builds the item → case → pallet hierarchy on top of it. The page notes that EU FMD generally does not require aggregation, whereas it is required or expected in several other markets and distribution scenarios.
+",Partial,"vague answer, ",No,
+,What the GS1 standards to be followed by a consumer health company?,No documents,"A consumer health company (OTC medicines, supplements, medical devices, personal care) typically has to work through the layers below. Which ones apply depends on how each product is regulated and where you sell it.
+1. Identification: GTINs and company prefix
+Get a GS1 Company Prefix from your local GS1 member organisation (GS1 UK, in your case) and assign a GTIN to every trade item.
+Allowed GTIN formats for retail consumer items are GTIN-8, -12 and -13. GTIN-14 is allowed for regulated healthcare trade items and for items used in manufacturing and MRO.
+Follow the GTIN allocation rules (section 4 of the GS1 General Specifications). A new GTIN is needed when something material changes, such as formulation, pack size, claims or the regulated product identity. Don't reuse GTINs.
+Use GLNs to identify legal entities, manufacturing sites, warehouses and ship-to/bill-to locations. Use SSCCs for logistics units (pallets and cases).
+2. Barcode marking (GS1 General Specifications)
+Marking rules differ by item type, and GS1 treats regulated healthcare consumer items separately. If an item is a regulated healthcare retail consumer item and also a non-retail item, the barcode marking for regulated healthcare retail consumer trade items is required at a minimum.
+Retail pack symbols include EAN-8, EAN-13 and the GS1 DataBar Retail POS family.
+For regulated healthcare items, additional data are often required. The lot/batch number (AI 10) is one example, along with expiry date and, where mandated, a serial number.
+Where a national or regional rule needs more than the GTIN, items may carry extra identifiers such as the National Healthcare Reimbursement Number (AIs 710 to 717).
+Follow the barcode placement, quality (print grading) and human-readable interpretation (HRI) rules, and the guidance on managing multiple barcodes on one pack.
+3. Sunrise 2027 (2D barcodes)
+This is the big current item for you. The two approved formats are GS1 DataMatrix, often used in industry and healthcare, and QR Code with GS1 Digital Link, which suits retail and direct-to-consumer.
+The goal is that every point-of-sale scanning system can read and process the GTIN from both 1D and 2D barcodes by the end of 2027. Linear barcodes are not being retired, and the retailer requirement is to extract at least the GTIN from a 2D symbol.
+GS1 recommends dual marking (1D plus 2D) during the transition, and the same GTIN can be used in both codes.
+Consumer health suits GS1 Digital Link well, because the 2D code can carry batch, expiry and serial data and also link to leaflets, usage instructions and recall information. Kenvue, for example, has started with GS1 Digital Link barcodes carrying the GTIN, and has placed 2D codes on hundreds of products.
+Practical points for the 2D code:
+Choose the format by product type. GS1 DataMatrix is the only GS1 2D barcode for regulated healthcare. For general consumer products, use a QR Code with Digital Link.
+Place it near the 1D code, and test print quality.
+Very small packs may stay 1D-only for now.
+Use GS1's barcode capabilities test kit and conformance guidance to check scanning.
+4. Regulatory and traceability overlays
+GS1 standards are the vehicle, but the regulator sets the data you must encode. These vary by market:
+EU/UK: Falsified Medicines Directive for prescription medicines (GS1 DataMatrix with GTIN, serial number, batch and expiry). Medical devices need UDI under EU MDR/IVDR and the UK regime, using GS1 as an issuing agency.
+US: DSCSA for prescription drugs, FDA UDI for devices, and NDC-to-GTIN mapping.
+Other markets: their own rules, such as national reimbursement numbers.
+Most consumer OTC and supplement products are not serialised by law. If a product is a medical device (plasters, thermometers, test kits), UDI rules apply.
+5. Data and exchange standards
+GS1 GDSN and your local product data service (e.g. GS1 UK's data hub) for sharing master data with retailers. This covers attributes such as net content, ingredients, allergens, and healthcare-specific fields like regulatory status.
+EDI / GS1 EANCOM / GS1 XML, or newer GS1 EPCIS for event-based traceability (track and trace, recalls).
+GS1 Digital Link resolvers if you want consumer-facing links managed centrally.
+6. Practical first steps
+Audit your portfolio: which items are regulated medicines, devices or general consumer goods?
+Map each to its required data (GTIN only, or GTIN plus lot/expiry/serial).
+Fix GTIN governance and master data quality.
+Pilot 2D codes (Digital Link or DataMatrix) on a few SKUs and verify with retailers' scanners.
+Check each market's regulatory requirements and align label artwork workflows.
+Standards and regulations change, so verify the details against the current GS1 General Specifications and your regulators. This is general guidance and not compliance or legal advice. If you tell me which product categories and markets you sell in, I can narrow this down.
+",Yes,NA,Yes,
+,What are the GS1 standards for a consumer health company based on the test in this,Link provided,"The page doesn't mention consumer health at all. It describes GS1 standards for healthcare in general (medical products, hospitals, instruments), so I've applied its content to a consumer health company myself.
+What the page covers
+Global Trade Item Number (GTIN). This is the core identifier. The page says a GTIN can identify a product in any country without restrictions or errors, which matters for cross-border trade.
+Automatic Identification and Data Capture (AIDC). This means barcodes or RFID. The page describes an AIDC application standard that gives a common set of data and data carriers for medical products at every packaging level. It includes guidance on:
+choosing product identification keys
+additional product and production data, such as lot number, expiration date and serial number where applicable
+the data carriers themselves, meaning which barcode or tag to use
+AIDC Application Standard for Small Instruments. This covers marking surgical instruments for traceability through reprocessing and sterilisation. It's aimed at hospitals and device makers, so it is probably not relevant to a consumer health company.
+GS1 General Specifications. All of the above are part of this core standards document, available from your local GS1 Member Organisation.
+What this means for a consumer health company
+Assign GTINs to your products at each packaging level (unit, inner pack, case, pallet).
+Encode the GTIN, plus lot/batch and expiry date where applicable, in a GS1-compliant barcode.
+Use the General Specifications and your local GS1 Member Organisation for the exact barcode types and rules.
+The page also doesn't say which standards are mandatory for you. That depends on your product type (OTC medicine, supplement, device, personal care) and your markets, so check regulations such as the EU FMD or US DSCSA, and the requirements of retailers you sell through. If you tell me your products and markets, I can help narrow it down.
+",Partial,NA,No,
+,What are the serialisation and aggregation deadlines and requirement for Pakistan ?,No documents,"Pakistan's serialisation deadline has already passed (9 October 2026), and the aggregation-related (SSCC) deadline runs to about June 2032. These details come mostly from a vendor article (VISIOTT) summarising S.R.O. 963(I)/2026, so please check the SRO text on the DRAP website before relying on them.
+Legal basis
+S.R.O. 963(I)/2026 was published on June 9, 2026 and finalised Pakistan's pharmaceutical track and trace system. It follows earlier rules, S.R.O. 470(I)/2017 and S.R.O. 962(I)/2019.
+Serialisation
+Deadline: Serialisation and the 2D barcode on secondary packaging are due 4 months from publication. That matches the date DRAP has confirmed: 9 October 2026.
+Barcode: A GS1 DataMatrix containing GTIN, batch number, expiry date and serial number.
+Serial number: A randomly generated unique serial number for each saleable unit.
+Scope: Manufacturers and importers must print the unique 2D barcode and serialisation data on every pack of human and veterinary medicines. The rule covers allopathic drugs, including biologicals.
+No primary packaging requirement: The primary packaging requirement was removed under S.R.O. 962(I)/2019.
+Exemptions: Alternative medicine, OTC non-drug products, nutraceuticals, medical devices, medical gases and radiopharmaceuticals.
+Imports: If imported drugs are not serialised in the country of origin, barcode printing at a local facility is allowed with DRAP approval.
+Aggregation / logistic units
+Requirement: A GS1-128 barcode carrying an SSCC on tertiary packaging (logistic units).
+Deadline: 6 years from publication, which works out to roughly June 2032.
+Parent-child aggregation: The article treats aggregation only as linking secondary to tertiary packaging via SSCC. It doesn't describe a separate, earlier deadline for full parent-child aggregation.
+Other requirements
+Database notification: Product and company information must be submitted to the DRAP database on a continuing basis. The article names DRAP's Form A as the product information format.
+GS1 Pakistan: Contact GS1 Pakistan for GTIN allocation and barcode design.
+Caveat on older material
+Some older industry roadmaps, such as the Antares Vision 2022 document, show different dates for serialisation and aggregation (for example aggregation in 2022, and serialisation between 2025 and 2027). Those predate S.R.O. 963(I)/2026, so I wouldn't rely on them.
+I can also look for the DRAP notification itself or any enforcement or extension updates since 9 October, if you'd like.
+",Partial,NA,Yes,
+,What the serialisation and aggregation deadlines and requirements for Pakistan according to the text in this document?,Document uploaded,"This document is a DRAP Office Memorandum (O.M. No. 57/2026-DIR(MIS)), dated 04.09.2026, and it covers a narrower scope than your question implies.
+Deadline
+The 2-D barcode and serialization requirements become mandatory with effect from 09.10.2026 (9 October 2026).
+This applies to regulated pharmaceutical/biological products for both human and veterinary use.
+For imports, any finished pharmaceutical or biological product imported or received on or after 09.10.2026 must be fully compliant.
+Legal basis
+The requirements come from amendments to the Drugs (Labelling and Packing) Rules, 1986, notified via S.R.O. 963(I)/2026 dated 09.06.2026.
+The memorandum also refers back to DRAP's earlier O.M. No. 28/2026-DIR(MIS) dated 10.06.2026, which dealt with implementing the system.
+What importers are required to do
+Plan and manage upcoming import consignments so that everything arriving on or after 09.10.2026 meets the 2-D barcode and serialization requirements of the amended Rules.
+Coordinate immediately with their foreign manufacturers/suppliers.
+Make sure the prescribed 2-D barcode and serialization information is incorporated on the packaging of finished products before the consignments are dispatched to Pakistan.
+What the document does not say
+It does not mention aggregation at all, so there are no aggregation deadlines or requirements in this text.
+It does not give technical specifications such as barcode symbology (e.g., GS1 DataMatrix), data elements, or packaging levels, or any reporting or traceability system details. These would be in S.R.O. 963(I)/2026 and the earlier O.M. 28/2026, so you would need to consult those documents for the detailed requirements.
+The memorandum is signed by Atta ur Rahman Chaudhary, Director (MIS Division), with the approval of the CEO of DRAP.
+",Partial,"vague answer, ",No,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
+,,,,,NA,,
